@@ -2,7 +2,14 @@
 // Add files to /images and add metadata here. Supported categories:
 // automotive, hospitality, landscape, travel, experimental.
 // Example: {src:"images/track-car.webp",category:"automotive",title:"Late Apex",alt:"Car entering a corner",date:"2026",location:"Watkins Glen, NY",camera:"Canon 5D Mark III",lens:"EF 24–105mm f/4L"}
-const photos = [];
+const photos = [
+ {src:"images/automotive-01-front-detail.webp",category:"automotive",title:"No. 77 — Front Three-quarter",alt:"Close view of a green Porsche race car with a shark-mouth livery"},
+ {src:"images/automotive-02-mirror-study.webp",category:"automotive",title:"Mirror Study",alt:"Close-up of a turquoise sports car side mirror with a yellow car reflected behind it"},
+ {src:"images/automotive-03-track-pan.webp",category:"automotive",title:"Track Motion I",alt:"Green No. 77 race car panning across a dark race circuit"},
+ {src:"images/automotive-04-trackside-pan.webp",category:"automotive",title:"Track Motion II",alt:"Green race car captured in a panning shot beside the circuit barrier"},
+ {src:"images/automotive-05-wet-weather.webp",category:"automotive",title:"Wet-weather Run",alt:"Blue and white race car driving through a wet circuit"},
+ {src:"images/automotive-06-wet-circuit.webp",category:"automotive",title:"Wet Circuit",alt:"Green No. 77 Porsche race car on a wet track"}
+];
 const categories = [
  {id:"automotive",name:"Automotive",sub:"Motion, form & mechanical detail",title:"Automotive\nphotography",style:"",featured:true},
  {id:"hospitality",name:"Restaurant & hospitality",sub:"Spaces, food & atmosphere",title:"Restaurant &\nhospitality",style:"warm"},
@@ -19,7 +26,7 @@ function renderCategories(){
  categories.forEach((cat,i)=>{
   const count=photos.filter(p=>p.category===cat.id).length;
   const card=document.createElement("a");card.href="#gallery";card.className="category-card"+(cat.featured?" wide":"");card.dataset.category=cat.id;
-  const visual=document.createElement("div");visual.className="category-visual "+(cat.style||"");
+  const visual=document.createElement("div");visual.className="category-visual "+(cat.style||""); if(cat.id==="automotive"){visual.classList.add("photo");const cover=document.createElement("img");cover.src="images/automotive-03-track-pan.webp";cover.alt="Green race car captured in motion on track";cover.loading="lazy";visual.append(cover);}
   const label=document.createElement("span");label.textContent=String(i+1).padStart(2,"0")+" / CATEGORY";
   const heading=document.createElement("b");heading.innerHTML=cat.title.replace("\n","<br>");
   const note=document.createElement("i");note.textContent=count?count+" photographs":"Image collection coming soon";
