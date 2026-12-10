@@ -18,3 +18,5 @@ The hero, About image, gallery, and lightbox use those same verified source asse
 Add a high-resolution, optimized AVIF file to `images/`, then add an entry to the `photos` array in `gallery.js`. Use the tags `details` or `street`. The gallery count, filters and lightbox update from that list.
 
 The site retains the supplied 1.2K views metric. Replace the placeholder contact email in `index.html` before submitting the site for applications.
+
+Deployment is triggered from the main branch by GitHub Actions.
