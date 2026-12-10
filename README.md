@@ -1,34 +1,20 @@
 # Roland Voss — Automotive Photography
 
-A responsive, automotive-only editorial photography portfolio for GitHub Pages.
+A responsive automotive photography portfolio for GitHub Pages.
 
 Live site: https://browntissue.github.io/roland-voss-portfolio/
 
-## Gallery
+## Current verified archive
 
-The current archive contains 12 automotive photographs grouped by subject:
-- Track & motion
-- Details & design
-- Street & stance
-- Interiors
+The live gallery currently uses three verified photographs:
+- Classic BMW rear study
+- Carbon-fiber detail
+- Sports-car mirror reflection
 
-The image count, category filters and lightbox are generated from the central `photos` array in `gallery.js`.
+The hero, About image, gallery, and lightbox use those same verified source assets. Image sizes are capped to avoid enlarging files beyond their native resolution.
 
-## Add a photograph
+## Add photographs
 
-1. Add an optimized AVIF image to `images/`.
-2. Add an object to the `photos` array in `gallery.js`.
-3. Choose one tag: `track`, `details`, `street` or `interior`.
+Add a high-resolution, optimized AVIF file to `images/`, then add an entry to the `photos` array in `gallery.js`. Use the tags `details` or `street`. The gallery count, filters and lightbox update from that list.
 
-Example:
-
-```js
-{
-  src: "images/new-track-frame.avif",
-  tag: "track",
-  title: "Late Apex",
-  alt: "A race car entering a corner"
-}
-```
-
-The site uses the supplied 1.2K views metric. The contact email in `index.html` is a placeholder and must be replaced with your preferred contact address before using the portfolio for applications. Only add verified awards, projects, clients or publications.
+The site retains the supplied 1.2K views metric. Replace the placeholder contact email in `index.html` before submitting the site for applications.

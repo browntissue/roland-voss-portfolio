@@ -225,3 +225,53 @@ button{font:inherit;color:inherit}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Resolution guard: keep source images close to their native pixel dimensions. */
+.hero-image {
+  width: min(100%, 800px);
+  margin-inline: auto;
+  height: min(56vw, 460px);
+  min-height: 300px;
+}
+.hero-image > img {
+  object-fit: contain;
+  transform: none !important;
+}
+.approach-image {
+  width: min(100%, 760px);
+  min-height: 0;
+  height: min(52vw, 430px);
+  margin-inline: auto;
+}
+.approach-image img {
+  object-fit: contain;
+}
+.gallery-item:hover .gallery-frame img {
+  transform: none !important;
+}
+.gallery-frame img {
+  object-fit: contain;
+}
+.lightbox-figure {
+  max-width: min(800px, 100%);
+}
+.lightbox-figure img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100% - 45px);
+  object-fit: contain;
+}
+@media(max-width:640px) {
+  .hero-image {
+    width: 100%;
+    height: 100vw;
+    max-height: 460px;
+    min-height: 280px;
+  }
+  .approach-image {
+    width: 100%;
+    height: 100vw;
+    max-height: 430px;
+  }
+}

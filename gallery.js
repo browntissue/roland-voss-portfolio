@@ -1,19 +1,10 @@
 // CENTRAL AUTOMOTIVE PHOTO CATALOG
-// Add optimized .avif files to /images, then add one photo object here.
-// Available tags: track, details, street, interior.
+// Add optimized .avif files to /images, then add an object here.
+// Tags: details, street.
 const photos = [
-  {src:"images/automotive-01-front-detail.avif",tag:"track",title:"No. 77 / Front Detail",alt:"Green Porsche race car with a shark-mouth front livery"},
-  {src:"images/automotive-03-track-pan.avif",tag:"track",title:"Low-light / Track Motion",alt:"Green Porsche race car captured in a panning shot at the circuit"},
-  {src:"images/automotive-04-trackside-pan.avif",tag:"track",title:"Trackside / No. 77",alt:"Green Porsche race car passing the track barrier"},
-  {src:"images/automotive-05-wet-weather.avif",tag:"track",title:"Wet-weather Run",alt:"White and blue race car moving through a wet circuit"},
-  {src:"images/automotive-06-wet-circuit.avif",tag:"track",title:"Wet Circuit",alt:"Green Porsche race car on a wet track"},
-  {src:"images/1X0A0852.avif",tag:"details",title:"Mirror / Reflection",alt:"Turquoise car mirror reflecting a city building with a yellow car in the background"},
-  {src:"images/1X0A0856.avif",tag:"details",title:"Carbon / Texture",alt:"Macro detail of a carbon-fiber automotive panel and badge"},
   {src:"images/1X0A0902.avif",tag:"street",title:"Classic BMW / Rear Study",alt:"Rear detail of a white classic BMW with a large spoiler and badge"},
-  {src:"images/1X0A0915-Duplicate.avif",tag:"details",title:"Light Signature",alt:"Close-up of a blue performance car headlight and sculpted bodywork"},
-  {src:"images/1X0A0919.avif",tag:"street",title:"M3 / City Frame",alt:"Rear of a white BMW M3 photographed on a city street"},
-  {src:"images/1X0A0929-Duplicate.avif",tag:"interior",title:"Driver's Seat",alt:"Classic Mercedes-Benz steering wheel and cockpit detail"},
-  {src:"images/1X0A0932.avif",tag:"details",title:"Violet / Bodywork",alt:"Close detail of a purple car's rear spoiler and metallic bodywork"}
+  {src:"images/1X0A0856.avif",tag:"details",title:"Carbon / Texture",alt:"Macro detail of a carbon-fiber automotive panel and badge"},
+  {src:"images/1X0A0852.avif",tag:"details",title:"Mirror / Reflection",alt:"Turquoise sports car side mirror reflecting a city building with a yellow car behind it"}
 ];
 
 const gallery = document.getElementById("gallery");
@@ -43,7 +34,7 @@ function renderGallery() {
     const image = document.createElement("img");
     image.src = photo.src;
     image.alt = photo.alt;
-    image.loading = index < 3 ? "eager" : "lazy";
+    image.loading = "eager";
     image.decoding = "async";
     frame.append(image);
 
@@ -54,12 +45,7 @@ function renderGallery() {
     const title = document.createElement("strong");
     title.textContent = photo.title;
     const tag = document.createElement("small");
-    tag.textContent = {
-      track: "Track & motion",
-      details: "Details & design",
-      street: "Street & stance",
-      interior: "Interiors"
-    }[photo.tag];
+    tag.textContent = photo.tag === "street" ? "Street & stance" : "Details & design";
     left.append(title, tag);
 
     const number = document.createElement("span");
@@ -116,14 +102,12 @@ filterButtons.forEach(button => {
   button.setAttribute("aria-pressed", String(button.dataset.filter === "all"));
   button.addEventListener("click", () => setFilter(button.dataset.filter));
 });
-
 lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
 lightbox.querySelector(".lightbox-prev").addEventListener("click", () => stepLightbox(-1));
 lightbox.querySelector(".lightbox-next").addEventListener("click", () => stepLightbox(1));
 lightbox.addEventListener("click", event => {
   if (event.target === lightbox) closeLightbox();
 });
-
 document.addEventListener("keydown", event => {
   if (!lightbox.classList.contains("is-open")) return;
   if (event.key === "Escape") closeLightbox();
