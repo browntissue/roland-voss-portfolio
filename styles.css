@@ -227,51 +227,112 @@ button{font:inherit;color:inherit}
 }
 
 
-/* Resolution guard: keep source images close to their native pixel dimensions. */
+
+
+/* Preserve native photo proportions and let the gallery grow with the archive. */
 .hero-image {
-  width: min(100%, 800px);
-  margin-inline: auto;
-  height: min(56vw, 460px);
-  min-height: 300px;
+  width: 100%;
+  max-width: none;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0;
+  overflow: hidden;
 }
 .hero-image > img {
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center;
   transform: none !important;
 }
-.approach-image {
-  width: min(100%, 760px);
-  min-height: 0;
-  height: min(52vw, 430px);
-  margin-inline: auto;
+.gallery {
+  grid-auto-flow: dense;
+  row-gap: clamp(36px, 4vw, 64px);
+  column-gap: clamp(14px, 1.5vw, 24px);
 }
-.approach-image img {
-  object-fit: contain;
+.gallery-frame {
+  height: auto !important;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+  background: #191b19;
+}
+.gallery-frame img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center;
+  filter: none !important;
+  transform: none !important;
 }
 .gallery-item:hover .gallery-frame img {
   transform: none !important;
+  filter: none !important;
 }
-.gallery-frame img {
-  object-fit: contain;
+.approach-section {
+  min-height: 0;
+}
+.approach-image {
+  min-height: 0 !important;
+  height: auto !important;
+  align-self: center;
+  overflow: hidden;
+}
+.approach-image img {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+.image-index {
+  bottom: 16px;
 }
 .lightbox-figure {
-  max-width: min(800px, 100%);
+  width: 100%;
+  max-width: 96vw;
 }
 .lightbox-figure img {
+  display: block;
   width: auto;
+  height: auto;
   max-width: 100%;
   max-height: calc(100% - 45px);
   object-fit: contain;
 }
-@media(max-width:640px) {
+@media(max-width:650px) {
   .hero-image {
     width: 100%;
-    height: 100vw;
-    max-height: 460px;
-    min-height: 280px;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  .hero-image > img {
+    width: 100%;
+    height: auto !important;
   }
   .approach-image {
     width: 100%;
-    height: 100vw;
-    max-height: 430px;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  .approach-image img {
+    position: static !important;
+    width: 100%;
+    height: auto !important;
+  }
+  .gallery-frame,
+  .gallery-item .gallery-frame {
+    aspect-ratio: auto !important;
+  }
+  .gallery-frame img {
+    height: auto !important;
   }
 }
